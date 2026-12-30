@@ -127,6 +127,10 @@ Notes:
   (`MUD.Modules.UIStates.ProceduralUIImage`) that only compiles when
   `com.joshh.proceduraluiimage` is installed; `ProceduralImage` extends `Image`, so the
   `Image.*` and `Graphic.*` bindings work on it as well.
+- Without `com.joshh.proceduraluiimage` installed, those two binding types do not exist:
+  they are not offered in the **Add Binding...** menu, and a `ProceduralImage` binding
+  serialized in a prefab from another project becomes an empty entry - validation reports
+  `Binding index N is null.` and the state still applies while skipping that entry.
 - `Graphic.color.a` keeps the configured RGB and only changes alpha.
 - `Graphic.canvasRenderer.alpha` uses `CanvasRenderer.SetAlpha`, the mechanism Unity's `Toggle`
   uses for its checkmark; the serialized `color.a` is untouched.

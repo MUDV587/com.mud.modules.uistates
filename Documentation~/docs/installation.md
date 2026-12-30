@@ -11,7 +11,9 @@ package.
 
 Optional: `com.joshh.proceduraluiimage` 2.2.0 or newer enables the two `ProceduralImage`
 bindings (assembly `MUD.Modules.UIStates.ProceduralUIImage`, compiled only when the package is
-present).
+present, define `PROCEDURAL_UI_IMAGE_ENABLED`). Without it those binding types do not exist:
+they are not shown in the Add Binding menu, and a serialized binding of that type becomes an
+empty entry that validation reports and apply skips.
 
 ## Package Manager (Git URL)
 

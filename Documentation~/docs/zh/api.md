@@ -195,8 +195,10 @@ button.onClick.AddListener(() => stateView.SetState(5));
 - `Graphic` 系列绑定适用于任意 `Graphic`：`Image`、`RawImage`、`TMP_Text` 等。
 - `Graphic.color.a`、`Image.color.a`、`TMP_Text.color.a` 保留已配置的 RGB，只改 alpha。
 - 两个 `ProceduralImage` Binding 在可选程序集 `MUD.Modules.UIStates.ProceduralUIImage`
-  中，只有安装了 `com.joshh.proceduraluiimage` 2.2.0+ 才会编译；
+  中，只有安装了 `com.joshh.proceduraluiimage` 2.2.0+ 才会编译（宏 `PROCEDURAL_UI_IMAGE_ENABLED`）；
   `ProceduralImage` 继承自 `Image`，所以 `Image.*` / `Graphic.*` Binding 对它同样有效。
+- 没装该包时这两个类型不存在：**Add Binding...** 菜单里不会出现；已序列化的这类 Binding
+  会变成空条目 —— 校验报 `Binding index N is null.`，应用状态时跳过它。
 - `Graphic.canvasRenderer.alpha` 走 `CanvasRenderer.SetAlpha`，与 Unity `Toggle` 隐藏 checkmark
   的方式一致；序列化的 `color.a` 不变。
 - `GameObject.activeSelf` 不要以 `UIStateView` 自身或其父节点为目标。

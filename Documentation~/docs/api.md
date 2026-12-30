@@ -205,8 +205,11 @@ Notes:
   change alpha.
 - The two `ProceduralImage` bindings live in the optional assembly
   `MUD.Modules.UIStates.ProceduralUIImage`, which is only compiled when
-  `com.joshh.proceduraluiimage` 2.2.0+ is installed. `ProceduralImage` extends `Image`, so the
-  `Image.*` and `Graphic.*` bindings work on it too.
+  `com.joshh.proceduraluiimage` 2.2.0+ is installed (define `PROCEDURAL_UI_IMAGE_ENABLED`).
+  `ProceduralImage` extends `Image`, so the `Image.*` and `Graphic.*` bindings work on it too.
+- Without that package the two binding types do not exist: they are absent from the
+  **Add Binding...** menu, and a serialized binding of those types becomes an empty entry -
+  validation reports `Binding index N is null.` and applying a state skips it.
 - `Graphic.canvasRenderer.alpha` uses `CanvasRenderer.SetAlpha`, the same mechanism Unity's
   `Toggle` uses for its checkmark; the serialized `color.a` is untouched.
 - `GameObject.activeSelf` must not target the `UIStateView` itself or one of its parents.

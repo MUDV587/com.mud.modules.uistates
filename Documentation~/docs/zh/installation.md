@@ -9,7 +9,9 @@
 这两个包已写进本包的依赖，Package Manager 会一并安装。
 
 可选：`com.joshh.proceduraluiimage` 2.2.0 或更高版本会启用两个 `ProceduralImage` Binding
-（程序集 `MUD.Modules.UIStates.ProceduralUIImage`，仅在检测到该包时编译）。
+（程序集 `MUD.Modules.UIStates.ProceduralUIImage`，仅在检测到该包时编译，宏
+`PROCEDURAL_UI_IMAGE_ENABLED`）。没有它时这两个类型不存在：添加菜单里不会出现，
+已序列化的这类 Binding 会变成空条目，校验会报出来、应用状态时跳过。
 
 ## Package Manager（Git URL）
 

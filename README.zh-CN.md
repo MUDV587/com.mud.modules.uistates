@@ -120,6 +120,9 @@ public void SelectMoveMode() => stateView.SetState(1);
   （`MUD.Modules.UIStates.ProceduralUIImage`）里，只有装了
   `com.joshh.proceduraluiimage` 才会编译；由于 `ProceduralImage` 继承 `Image`，
   `Image.*` / `Graphic.*` Binding 同样可以作用于它。
+- 未安装 `com.joshh.proceduraluiimage` 时这两个类型不存在：**Add Binding...** 菜单里不会出现；
+  别人项目里序列化好的 `ProceduralImage` Binding 会变成空条目 —— 校验会报
+  `Binding index N is null.`，应用状态时跳过该条目，其余 Binding 仍正常工作。
 - `Graphic.color.a` 保留已配置的 RGB，只改 alpha。
 - `Graphic.canvasRenderer.alpha` 走 `CanvasRenderer.SetAlpha`，与 Unity `Toggle` 隐藏
   checkmark 的机制相同；序列化的 `color.a` 不变。
