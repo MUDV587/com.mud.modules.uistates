@@ -13,8 +13,8 @@ stateView.SetState(1);        // one id -> colors, sprite, text, size, alpha, in
 ## Features
 
 - **One id, many properties** - the same state id drives every binding of the view.
-- **17 built-in bindings** - `Image.color/sprite`, `Graphic.color/alpha` (any Graphic),
-  `TMP_Text.color/text/fontSize/font/fontStyle`,
+- **19 built-in bindings** - `Image.color/sprite/alpha`, `Graphic.color/alpha` (any Graphic),
+  `TMP_Text.color/alpha/text/fontSize/font/fontStyle`,
   `RectTransform.sizeDelta/anchoredPosition`,
   `CanvasGroup.alpha/interactable/blocksRaycasts`, `GameObject.activeSelf`,
   `Selectable.interactable`.
@@ -37,6 +37,7 @@ stateView.SetState(1);        // one id -> colors, sprite, text, size, alpha, in
 
 - Unity **2022.3 LTS** or newer.
 - `com.unity.ugui` (uGUI) and `com.unity.textmeshpro` 3.0.9+ (both declared as dependencies).
+- Optional: `com.joshh.proceduraluiimage` 2.2.0+ enables the two `ProceduralImage` bindings.
 
 ## Installation
 
@@ -101,7 +102,9 @@ in an inline box.
 | `Graphic.color` | `UIGraphicColorBinding` | `Color` |
 | `Graphic.color.a` | `UIGraphicAlphaBinding` | `float` 0..1 |
 | `Graphic.canvasRenderer.alpha` | `UIGraphicCanvasRendererAlphaBinding` | `float` 0..1 |
+| `Image.color.a` | `UIImageAlphaBinding` | `float` 0..1 |
 | `TMP_Text.color` | `UITMPColorBinding` | `Color` |
+| `TMP_Text.color.a` | `UITMPAlphaBinding` | `float` 0..1 |
 | `TMP_Text.text` | `UITMPTextBinding` | `string` |
 | `TMP_Text.fontSize` | `UITMPFontSizeBinding` | `float` |
 | `TMP_Text.font` | `UITMPFontBinding` | `TMP_FontAsset` |
@@ -113,10 +116,17 @@ in an inline box.
 | `CanvasGroup.blocksRaycasts` | `UICanvasGroupBlocksRaycastsBinding` | `bool` |
 | `GameObject.activeSelf` | `UIGameObjectActiveBinding` | `bool` (applied with `SetActive`) |
 | `Selectable.interactable` | `UISelectableInteractableBinding` | `bool` |
+| `ProceduralImage.color` | `UIProceduralImageColorBinding` | `Color` (optional package) |
+| `ProceduralImage.color.a` | `UIProceduralImageAlphaBinding` | `float` 0..1 (optional package) |
 
 Notes:
 
 - `Graphic` bindings accept any `Graphic`: `Image`, `RawImage`, `TMP_Text`, ...
+- `*.color.a` bindings keep the configured RGB and only change alpha.
+- The two `ProceduralImage` bindings live in their own optional assembly
+  (`MUD.Modules.UIStates.ProceduralUIImage`) that only compiles when
+  `com.joshh.proceduraluiimage` is installed; `ProceduralImage` extends `Image`, so the
+  `Image.*` and `Graphic.*` bindings work on it as well.
 - `Graphic.color.a` keeps the configured RGB and only changes alpha.
 - `Graphic.canvasRenderer.alpha` uses `CanvasRenderer.SetAlpha`, the mechanism Unity's `Toggle`
   uses for its checkmark; the serialized `color.a` is untouched.

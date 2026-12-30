@@ -5,6 +5,18 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- `UIImageAlphaBinding` (`Image.color.a`) and `UITMPAlphaBinding` (`TMP_Text.color.a`):
+  alpha-only bindings that keep the configured RGB.
+- `UIProceduralImageColorBinding` (`ProceduralImage.color`) and
+  `UIProceduralImageAlphaBinding` (`ProceduralImage.color.a`) for the optional
+  `com.joshh.proceduraluiimage` package. They live in their own assembly
+  `MUD.Modules.UIStates.ProceduralUIImage`, compiled only when that package is installed.
+- EditMode tests for the two new alpha bindings.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

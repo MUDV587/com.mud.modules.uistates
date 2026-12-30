@@ -1,0 +1,25 @@
+{
+  "name": "MUD.Modules.UIStates.ProceduralUIImage",
+  "rootNamespace": "MUD.Modules.UIStates",
+  "references": [
+    "MUD.Modules.UIStates",
+    "ProceduralUIImage"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "MUD_UISTATES_PROCEDURAL_UI_IMAGE"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.joshh.proceduraluiimage",
+      "expression": "2.2.0",
+      "define": "MUD_UISTATES_PROCEDURAL_UI_IMAGE"
+    }
+  ],
+  "noEngineReferences": false
+}

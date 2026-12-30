@@ -7,10 +7,10 @@ in one call - no hierarchy lookups and no object creation at runtime.
 ## Highlights
 
 - **One id, many properties** - a single state id drives every binding of the view
-- **17 built-in bindings** - `Image.color/sprite`, `Graphic.color/alpha`,
-  `TMP_Text.color/text/fontSize/font/fontStyle`, `RectTransform.sizeDelta/anchoredPosition`,
+- **19 built-in bindings** - `Image.color/sprite/alpha`, `Graphic.color/alpha`,
+  `TMP_Text.color/alpha/text/fontSize/font/fontStyle`, `RectTransform.sizeDelta/anchoredPosition`,
   `CanvasGroup.alpha/interactable/blocksRaycasts`, `GameObject.activeSelf`,
-  `Selectable.interactable`
+  `Selectable.interactable`, plus two optional `ProceduralImage` bindings
 - **All-or-nothing apply** - a required binding without a value blocks the whole apply
 - **Validation** - missing targets, duplicate state ids, two bindings writing the same
   property, and required bindings that miss an `Allowed States` id

@@ -8,6 +8,9 @@
 
 这两个包已写进本包的依赖，Package Manager 会一并安装。
 
+可选：`com.joshh.proceduraluiimage` 2.2.0 或更高版本会启用两个 `ProceduralImage` Binding
+（程序集 `MUD.Modules.UIStates.ProceduralUIImage`，仅在检测到该包时编译）。
+
 ## Package Manager（Git URL）
 
 1. 打开 **Window > Package Manager**。

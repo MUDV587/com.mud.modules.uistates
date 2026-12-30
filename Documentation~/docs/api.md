@@ -181,7 +181,9 @@ their own view or their own id range when both are used.
 | `Graphic.color` | `UIGraphicColorBinding` | `Color` |
 | `Graphic.color.a` | `UIGraphicAlphaBinding` | `float` 0..1 |
 | `Graphic.canvasRenderer.alpha` | `UIGraphicCanvasRendererAlphaBinding` | `float` 0..1 |
+| `Image.color.a` | `UIImageAlphaBinding` | `float` 0..1 |
 | `TMP_Text.color` | `UITMPColorBinding` | `Color` |
+| `TMP_Text.color.a` | `UITMPAlphaBinding` | `float` 0..1 |
 | `TMP_Text.text` | `UITMPTextBinding` | `string` |
 | `TMP_Text.fontSize` | `UITMPFontSizeBinding` | `float` |
 | `TMP_Text.font` | `UITMPFontBinding` | `TMP_FontAsset` |
@@ -193,11 +195,18 @@ their own view or their own id range when both are used.
 | `CanvasGroup.blocksRaycasts` | `UICanvasGroupBlocksRaycastsBinding` | `bool` |
 | `GameObject.activeSelf` | `UIGameObjectActiveBinding` | `bool` (applied with `SetActive`) |
 | `Selectable.interactable` | `UISelectableInteractableBinding` | `bool` |
+| `ProceduralImage.color` | `UIProceduralImageColorBinding` | `Color` (optional package) |
+| `ProceduralImage.color.a` | `UIProceduralImageAlphaBinding` | `float` 0..1 (optional package) |
 
 Notes:
 
 - `Graphic` bindings accept any `Graphic`: `Image`, `RawImage`, `TMP_Text`, ...
-- `Graphic.color.a` keeps the configured RGB and only changes alpha.
+- `Graphic.color.a`, `Image.color.a` and `TMP_Text.color.a` keep the configured RGB and only
+  change alpha.
+- The two `ProceduralImage` bindings live in the optional assembly
+  `MUD.Modules.UIStates.ProceduralUIImage`, which is only compiled when
+  `com.joshh.proceduraluiimage` 2.2.0+ is installed. `ProceduralImage` extends `Image`, so the
+  `Image.*` and `Graphic.*` bindings work on it too.
 - `Graphic.canvasRenderer.alpha` uses `CanvasRenderer.SetAlpha`, the same mechanism Unity's
   `Toggle` uses for its checkmark; the serialized `color.a` is untouched.
 - `GameObject.activeSelf` must not target the `UIStateView` itself or one of its parents.

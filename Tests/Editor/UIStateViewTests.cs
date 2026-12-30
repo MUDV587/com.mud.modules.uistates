@@ -524,6 +524,57 @@ namespace MUD.Modules.UIStates.Tests
         }
 
         [Test]
+        public void ImageAlphaBinding_KeepsRgbAndChangesAlphaOnly()
+        {
+            Image image = CreateImage("Image");
+            image.color = new Color(0.1f, 0.2f, 0.3f, 1f);
+            UIStateView view = CreateView();
+
+            UIImageAlphaBinding binding = BindingSetup.WithStates<
+                UIImageAlphaBinding, UIImageAlphaBinding.StateValue>(
+                new UIImageAlphaBinding(), image,
+                (0, (object)1f),
+                (1, (object)0.5f));
+
+            view.SetBindings(new UIStateBinding[] { binding });
+
+            view.SetState(1);
+
+            Assert.AreEqual(0.5f, image.color.a, 0.0001f);
+            Assert.AreEqual(0.1f, image.color.r, 0.0001f);
+            Assert.AreEqual(0.2f, image.color.g, 0.0001f);
+            Assert.AreEqual(0.3f, image.color.b, 0.0001f);
+        }
+
+        [Test]
+        public void TmpAlphaBinding_KeepsRgbAndChangesAlphaOnly()
+        {
+            LogAssert.ignoreFailingMessages = true;
+
+            GameObject go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(root.transform);
+            TMP_Text text = go.GetComponent<TMP_Text>();
+            text.color = new Color(0.4f, 0.5f, 0.6f, 1f);
+
+            UIStateView view = CreateView();
+
+            UITMPAlphaBinding binding = BindingSetup.WithStates<
+                UITMPAlphaBinding, UITMPAlphaBinding.StateValue>(
+                new UITMPAlphaBinding(), text,
+                (0, (object)1f),
+                (1, (object)0.2f));
+
+            view.SetBindings(new UIStateBinding[] { binding });
+
+            view.SetState(1);
+
+            Assert.AreEqual(0.2f, text.color.a, 0.0001f);
+            Assert.AreEqual(0.4f, text.color.r, 0.0001f);
+            Assert.AreEqual(0.5f, text.color.g, 0.0001f);
+            Assert.AreEqual(0.6f, text.color.b, 0.0001f);
+        }
+
+        [Test]
         public void GraphicCanvasRendererAlphaBinding_HidesGraphicWithoutTouchingColor()
         {
             Image image = CreateImage("Image");

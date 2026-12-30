@@ -6,10 +6,10 @@
 ## 特性
 
 - **一个 id 驱动多个属性**：同一个状态 id 作用于该 View 的所有 Binding
-- **17 种内置 Binding**：`Image.color/sprite`、`Graphic.color/alpha`、
-  `TMP_Text.color/text/fontSize/font/fontStyle`、`RectTransform.sizeDelta/anchoredPosition`、
+- **19 种内置 Binding**：`Image.color/sprite/alpha`、`Graphic.color/alpha`、
+  `TMP_Text.color/alpha/text/fontSize/font/fontStyle`、`RectTransform.sizeDelta/anchoredPosition`、
   `CanvasGroup.alpha/interactable/blocksRaycasts`、`GameObject.activeSelf`、
-  `Selectable.interactable`
+  `Selectable.interactable`，另有两个可选的 `ProceduralImage` Binding
 - **要么全生效，要么不写**：必需 Binding 缺该状态时，整次应用被拒绝
 - **配置校验**：目标缺失、stateId 重复、两个 Binding 写同一属性、必需 Binding 缺少
   `Allowed States` 中的状态

@@ -173,7 +173,9 @@ button.onClick.AddListener(() => stateView.SetState(5));
 | `Graphic.color` | `UIGraphicColorBinding` | `Color` |
 | `Graphic.color.a` | `UIGraphicAlphaBinding` | `float` 0..1 |
 | `Graphic.canvasRenderer.alpha` | `UIGraphicCanvasRendererAlphaBinding` | `float` 0..1 |
+| `Image.color.a` | `UIImageAlphaBinding` | `float` 0..1 |
 | `TMP_Text.color` | `UITMPColorBinding` | `Color` |
+| `TMP_Text.color.a` | `UITMPAlphaBinding` | `float` 0..1 |
 | `TMP_Text.text` | `UITMPTextBinding` | `string` |
 | `TMP_Text.fontSize` | `UITMPFontSizeBinding` | `float` |
 | `TMP_Text.font` | `UITMPFontBinding` | `TMP_FontAsset` |
@@ -185,11 +187,16 @@ button.onClick.AddListener(() => stateView.SetState(5));
 | `CanvasGroup.blocksRaycasts` | `UICanvasGroupBlocksRaycastsBinding` | `bool` |
 | `GameObject.activeSelf` | `UIGameObjectActiveBinding` | `bool`（用 `SetActive` 应用） |
 | `Selectable.interactable` | `UISelectableInteractableBinding` | `bool` |
+| `ProceduralImage.color` | `UIProceduralImageColorBinding` | `Color`（可选包） |
+| `ProceduralImage.color.a` | `UIProceduralImageAlphaBinding` | `float` 0..1（可选包） |
 
 说明：
 
 - `Graphic` 系列绑定适用于任意 `Graphic`：`Image`、`RawImage`、`TMP_Text` 等。
-- `Graphic.color.a` 保留已配置的 RGB，只改 alpha。
+- `Graphic.color.a`、`Image.color.a`、`TMP_Text.color.a` 保留已配置的 RGB，只改 alpha。
+- 两个 `ProceduralImage` Binding 在可选程序集 `MUD.Modules.UIStates.ProceduralUIImage`
+  中，只有安装了 `com.joshh.proceduraluiimage` 2.2.0+ 才会编译；
+  `ProceduralImage` 继承自 `Image`，所以 `Image.*` / `Graphic.*` Binding 对它同样有效。
 - `Graphic.canvasRenderer.alpha` 走 `CanvasRenderer.SetAlpha`，与 Unity `Toggle` 隐藏 checkmark
   的方式一致；序列化的 `color.a` 不变。
 - `GameObject.activeSelf` 不要以 `UIStateView` 自身或其父节点为目标。

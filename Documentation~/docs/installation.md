@@ -9,6 +9,10 @@
 Both packages are listed as package dependencies, so Package Manager installs them with this
 package.
 
+Optional: `com.joshh.proceduraluiimage` 2.2.0 or newer enables the two `ProceduralImage`
+bindings (assembly `MUD.Modules.UIStates.ProceduralUIImage`, compiled only when the package is
+present).
+
 ## Package Manager (Git URL)
 
 1. Open **Window > Package Manager**.

@@ -13,8 +13,8 @@ stateView.SetState(1);        // 一个 id -> 颜色、精灵、文本、尺寸�
 ## 特性
 
 - **一个 id 驱动多个属性**：同一个状态 id 作用于该 View 的所有 Binding。
-- **17 种内置 Binding**：`Image.color/sprite`、`Graphic.color/alpha`（任意 Graphic）、
-  `TMP_Text.color/text/fontSize/font/fontStyle`、`RectTransform.sizeDelta/anchoredPosition`、
+- **19 种内置 Binding**：`Image.color/sprite/alpha`、`Graphic.color/alpha`（任意 Graphic）、
+  `TMP_Text.color/alpha/text/fontSize/font/fontStyle`、`RectTransform.sizeDelta/anchoredPosition`、
   `CanvasGroup.alpha/interactable/blocksRaycasts`、`GameObject.activeSelf`、
   `Selectable.interactable`。
 - **要么全生效，要么不写**：必需 Binding 缺少该状态时，不写入任何属性，`TrySetState` 返回 `false`。
@@ -32,6 +32,7 @@ stateView.SetState(1);        // 一个 id -> 颜色、精灵、文本、尺寸�
 
 - Unity **2022.3 LTS** 或更高版本。
 - `com.unity.ugui`（uGUI）与 `com.unity.textmeshpro` 3.0.9+（都已写进依赖）。
+- 可选：`com.joshh.proceduraluiimage` 2.2.0+，装了才会多出两个 `ProceduralImage` Binding。
 
 ## 安装
 
@@ -94,7 +95,9 @@ public void SelectMoveMode() => stateView.SetState(1);
 | `Graphic.color` | `UIGraphicColorBinding` | `Color` |
 | `Graphic.color.a` | `UIGraphicAlphaBinding` | `float` 0..1 |
 | `Graphic.canvasRenderer.alpha` | `UIGraphicCanvasRendererAlphaBinding` | `float` 0..1 |
+| `Image.color.a` | `UIImageAlphaBinding` | `float` 0..1 |
 | `TMP_Text.color` | `UITMPColorBinding` | `Color` |
+| `TMP_Text.color.a` | `UITMPAlphaBinding` | `float` 0..1 |
 | `TMP_Text.text` | `UITMPTextBinding` | `string` |
 | `TMP_Text.fontSize` | `UITMPFontSizeBinding` | `float` |
 | `TMP_Text.font` | `UITMPFontBinding` | `TMP_FontAsset` |
@@ -106,10 +109,17 @@ public void SelectMoveMode() => stateView.SetState(1);
 | `CanvasGroup.blocksRaycasts` | `UICanvasGroupBlocksRaycastsBinding` | `bool` |
 | `GameObject.activeSelf` | `UIGameObjectActiveBinding` | `bool`（用 `SetActive` 应用） |
 | `Selectable.interactable` | `UISelectableInteractableBinding` | `bool` |
+| `ProceduralImage.color` | `UIProceduralImageColorBinding` | `Color`（可选包） |
+| `ProceduralImage.color.a` | `UIProceduralImageAlphaBinding` | `float` 0..1（可选包） |
 
 说明：
 
 - `Graphic` 系列适用于任意 `Graphic`：`Image`、`RawImage`、`TMP_Text` 等。
+- `*.color.a` 类 Binding 只改 alpha，保留已配置的 RGB。
+- 两个 `ProceduralImage` Binding 在单独的可选程序集
+  （`MUD.Modules.UIStates.ProceduralUIImage`）里，只有装了
+  `com.joshh.proceduraluiimage` 才会编译；由于 `ProceduralImage` 继承 `Image`，
+  `Image.*` / `Graphic.*` Binding 同样可以作用于它。
 - `Graphic.color.a` 保留已配置的 RGB，只改 alpha。
 - `Graphic.canvasRenderer.alpha` 走 `CanvasRenderer.SetAlpha`，与 Unity `Toggle` 隐藏
   checkmark 的机制相同；序列化的 `color.a` 不变。
