@@ -1,0 +1,48 @@
+site_name: MUD UIStates
+site_description: Declarative UI state bindings for Unity uGUI.
+repo_url: https://github.com/MUDV587/com.mud.modules.uistates
+repo_name: MUDV587/com.mud.modules.uistates
+
+docs_dir: Documentation~/docs
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh
+          name: 中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Installation: 安装
+            Quick Start: 快速开始
+            Behavior: 行为说明
+            API Reference: API 参考
+            Samples: 示例
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick Start: quick-start.md
+  - Behavior: behavior.md
+  - API Reference: api.md
+  - Samples: samples.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true

@@ -1,0 +1,42 @@
+{
+  "name": "com.mud.modules.uistates",
+  "version": "0.1.0",
+  "displayName": "MUD.Modules.UIStates",
+  "description": "Declarative UI state bindings for uGUI: one state id drives colors, sprites, texts, active flags and interactable flags of any number of components.",
+  "unity": "2022.3",
+  "license": "MIT",
+  "category": "Framework",
+  "type": "library",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MUDV587/com.mud.modules.uistates.git"
+  },
+  "documentationUrl": "https://mudv587.github.io/com.mud.modules.uistates/",
+  "changelogUrl": "https://github.com/MUDV587/com.mud.modules.uistates/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/MUDV587/com.mud.modules.uistates/blob/main/LICENSE",
+  "dependencies": {
+    "com.unity.ugui": "1.0.0",
+    "com.unity.textmeshpro": "3.0.9"
+  },
+  "keywords": [
+    "ui",
+    "state",
+    "binding",
+    "view",
+    "runtime",
+    "ugui",
+    "tmp"
+  ],
+  "author": {
+    "name": "MUD",
+    "email": "1071458987@qq.com",
+    "url": "https://github.com/MUDV587"
+  },
+  "samples": [
+    {
+      "displayName": "UIStates Demo",
+      "description": "Scene and prefab demoing UIStateView: a 13-binding row over three states, an Apply button view, a toggle through UIToggleStateAdapter and a hover item through UIEventTriggerAdapter.",
+      "path": "Samples~/UIStatesDemo"
+    }
+  ]
+}
