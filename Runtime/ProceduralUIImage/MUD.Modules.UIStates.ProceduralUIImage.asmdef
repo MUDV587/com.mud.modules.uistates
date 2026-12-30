@@ -12,13 +12,13 @@
   "precompiledReferences": [],
   "autoReferenced": true,
   "defineConstraints": [
-    "MUD_UISTATES_PROCEDURAL_UI_IMAGE"
+    "PROCEDURAL_UI_IMAGE_ENABLED"
   ],
   "versionDefines": [
     {
       "name": "com.joshh.proceduraluiimage",
       "expression": "2.2.0",
-      "define": "MUD_UISTATES_PROCEDURAL_UI_IMAGE"
+      "define": "PROCEDURAL_UI_IMAGE_ENABLED"
     }
   ],
   "noEngineReferences": false

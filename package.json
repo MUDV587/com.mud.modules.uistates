@@ -1,6 +1,6 @@
 {
   "name": "com.mud.modules.uistates",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "MUD.Modules.UIStates",
   "description": "Declarative UI state bindings for uGUI: one state id drives colors, alpha, sprites, texts, sizes and interactable flags of any number of components.",
   "unity": "2022.3",
